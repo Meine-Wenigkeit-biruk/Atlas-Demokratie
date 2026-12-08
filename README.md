@@ -57,6 +57,18 @@ Unter **`http://localhost:8080/demo`** (Knopf „🎬 Demo & Einführung“ auf 
 
 Echte Konten gibt es bewusst nicht (Datenschutz). Der Knopf **„Demo zurücksetzen“** stellt den Anfangsstand wieder her (Klassen, Teams, Anträge, Punkte). Die Demo-API (`/api/demo`) ist nur mit `SEED_DEMO=1` aktiv und nur aus dem lokalen Netz erreichbar. **Für den echten Einsatz `SEED_DEMO=0` setzen**, dann gibt es weder Demo-Daten noch feste Token.
 
+### Start-Konfiguration (`.env`, alles optional)
+
+| Variable | Standard | Wirkung |
+|---|---|---|
+| `SEED_DEMO` | `1` | Demo-Modus: Demo-Klassen, Demo-Anträge, feste Demo-Zugänge, `/demo` |
+| `DEMO_RESET_ON_START` | `1` | Bei **jedem Start der API** (auch `docker compose restart`) werden Klassen, Teams, Anträge und Punkte auf den Demo-Stand zurückgesetzt. Wirkt nur mit `SEED_DEMO=1` |
+| `OLLAMA_MODEL` | `qwen2.5:3b` | Sprachmodell der Bürgermeister:in |
+| `BALLOT_SECRET` | Platzhalter | Schlüssel der geheimen Wahl, im echten Einsatz ändern |
+| `POSTGRES_USER/PASSWORD/DB` | `atlas` | Datenbank-Zugang |
+
+Die Spielinhalte (Länder, Fragen, Zuständigkeiten, Abzeichen) bleiben immer erhalten. Das Postgres-Volume `pgdata` überlebt `docker compose down`; mit `DEMO_RESET_ON_START=0` bleiben Spielstände über Neustarts erhalten, mit `docker compose down -v` wird alles inklusive Inhalten neu aufgebaut. **Echter Einsatz:** `SEED_DEMO=0` setzen, dann gibt es keine Demo-Daten und nichts wird zurückgesetzt.
+
 ### Datenbank mit DBeaver (oder psql) ansehen
 
 Postgres ist nur auf dem eigenen Rechner erreichbar (`127.0.0.1:5432`). In DBeaver: *Neue Verbindung → PostgreSQL*:

@@ -9,14 +9,14 @@ from __future__ import annotations
 from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException, Request
-from sqlalchemy import select, text
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.config import settings
 from app.db import get_db
 from app.models import DeviceSession, Team
 from app.routes.admin import _is_local
-from app.seed import DEMO_CODE, DEMO_PIN, DEMO_TEAMS, seed_demo
+from app.seed import DEMO_CODE, DEMO_PIN, DEMO_TEAMS, reset_demo
 
 router = APIRouter(prefix="/api/demo", tags=["demo"])
 
@@ -56,7 +56,5 @@ def demo_info(request: Request, db: Session = Depends(get_db)) -> dict[str, Any]
 def demo_reset(request: Request, db: Session = Depends(get_db)) -> dict[str, Any]:
     """Setzt alle Schul-, Klassen- und Spieldaten auf den Demo-Stand zurück (Inhalte bleiben)."""
     _guard(request)
-    db.execute(text("TRUNCATE school RESTART IDENTITY CASCADE"))
-    db.commit()
-    seed_demo(db)
+    reset_demo(db)
     return _info(db)

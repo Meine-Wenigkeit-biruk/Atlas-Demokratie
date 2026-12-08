@@ -16,6 +16,7 @@ class Settings:
     seed_dir: str
     migrations_dir: str
     seed_demo: bool
+    demo_reset_on_start: bool
 
 
 def load_settings() -> Settings:
@@ -28,6 +29,7 @@ def load_settings() -> Settings:
         seed_dir=os.getenv("SEED_DIR", "/srv/seed"),
         migrations_dir=os.getenv("MIGRATIONS_DIR", "/srv/migrations"),
         seed_demo=os.getenv("SEED_DEMO", "1") == "1",
+        demo_reset_on_start=os.getenv("DEMO_RESET_ON_START", "1") == "1",
     )
 
 

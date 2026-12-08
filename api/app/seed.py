@@ -10,7 +10,7 @@ import uuid
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
-from sqlalchemy import func, select
+from sqlalchemy import func, select, text
 from sqlalchemy.orm import Session
 
 from app.config import settings
@@ -466,13 +466,24 @@ def seed_demo(db: Session) -> bool:
     return True
 
 
+def reset_demo(db: Session) -> None:
+    """Löscht alle Schul-, Klassen- und Spieldaten und spielt den Demo-Stand neu ein (Inhalte bleiben)."""
+    db.execute(text("TRUNCATE school RESTART IDENTITY CASCADE"))
+    db.commit()
+    seed_demo(db)
+
+
 def main() -> None:
     with SessionLocal() as db:
         created = seed_content(db)
         print(f"[seed] Inhalte: {'neu eingespielt' if created else 'bereits vorhanden'}", flush=True)
         if settings.seed_demo:
-            demo = seed_demo(db)
-            print(f"[seed] Demo-Daten: {'neu eingespielt' if demo else 'bereits vorhanden'}", flush=True)
+            if settings.demo_reset_on_start:
+                reset_demo(db)
+                print("[seed] Demo-Daten: bei jedem Start zurückgesetzt (DEMO_RESET_ON_START=1)", flush=True)
+            else:
+                demo = seed_demo(db)
+                print(f"[seed] Demo-Daten: {'neu eingespielt' if demo else 'bereits vorhanden'}", flush=True)
 
 
 if __name__ == "__main__":

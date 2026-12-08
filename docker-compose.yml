@@ -33,6 +33,7 @@ services:
       OLLAMA_URL: http://ollama:11434
       OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:3b}
       SEED_DEMO: ${SEED_DEMO:-1}
+      DEMO_RESET_ON_START: ${DEMO_RESET_ON_START:-1}
     depends_on:
       db:
         condition: service_healthy
