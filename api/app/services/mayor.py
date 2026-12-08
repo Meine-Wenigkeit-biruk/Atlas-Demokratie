@@ -26,6 +26,8 @@ Regeln:
 - Keine Politik zwischen Parteien, keine Meinungen zu Parteien oder Politiker:innen."""
 
 HISTORY_LIMIT = 6
+DOWN_COOLDOWN_S = 30.0
+_down_until = 0.0
 
 # Vorgefertigte Antworten je responsible_level (falls Ollama fehlt oder zu langsam ist).
 FALLBACKS: dict[str, list[str]] = {
@@ -83,12 +85,21 @@ def _call_ollama(messages: list[dict[str, str]]) -> str | None:
         "keep_alive": "30m",
         "options": {"temperature": 0.4, "num_predict": 140},
     }
+    global _down_until
+    if time.monotonic() < _down_until:  # Ollama war eben nicht erreichbar: sofort Fallback
+        return None
     try:
         resp = httpx.post(
-            f"{settings.ollama_url}/api/chat", json=payload, timeout=httpx.Timeout(settings.ollama_timeout_s)
+            f"{settings.ollama_url}/api/chat",
+            json=payload,
+            timeout=httpx.Timeout(settings.ollama_timeout_s, connect=3.0),
         )
         resp.raise_for_status()
         text = resp.json().get("message", {}).get("content", "")
+    except (httpx.ConnectError, httpx.ConnectTimeout) as exc:
+        _down_until = time.monotonic() + DOWN_COOLDOWN_S
+        log.info("Ollama nicht erreichbar (%s) - Fallback", type(exc).__name__)
+        return None
     except (httpx.HTTPError, ValueError) as exc:
         log.info("Ollama nicht verfügbar (%s) - Fallback", type(exc).__name__)
         return None

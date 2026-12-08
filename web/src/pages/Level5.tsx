@@ -11,7 +11,7 @@ import { useSession } from '../lib/session'
 import { sfx } from '../lib/sound'
 import type { BadgeInfo, Idea, Proposal, ProposalLevel } from '../lib/types'
 
-const STEPS = ['Idee', 'Zuständig', 'Sichtweisen', 'Bürgermeister:in', 'Abstimmung', 'Antragswand', 'Antwort']
+const STEPS = ['Idee', 'Zuständig', 'Sichtweisen', 'Rathaus', 'Abstimmung', 'Antragswand', 'Antwort']
 
 type DraftStep = 'level' | 'roles' | 'mayor' | 'wait'
 
@@ -34,7 +34,7 @@ function Stepper({ current }: { current: number }) {
   return (
     <ol className="mb-6 flex gap-1 overflow-x-auto pb-2" aria-label="Fortschritt in Level 5">
       {STEPS.map((s, i) => (
-        <li key={s} className="flex min-w-[72px] flex-1 flex-col items-center gap-1 text-center">
+        <li key={s} className="flex min-w-[84px] flex-1 flex-col items-center gap-1 text-center">
           <span
             className={`grid h-11 w-11 place-items-center rounded-full font-display text-lg font-bold ${
               i < current ? 'bg-teal text-navy' : i === current ? 'bg-sun text-navy ring-4 ring-navy' : 'bg-cream-200 text-navy/70'

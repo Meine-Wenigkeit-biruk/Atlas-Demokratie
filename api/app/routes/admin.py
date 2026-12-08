@@ -17,6 +17,7 @@ from app.db import get_db
 router = APIRouter(prefix="/api/admin", tags=["admin"])
 
 MASKED = {"teacher_pin_hash"}
+PARTIAL = {"token"}  # Geräte-Token nur gekürzt zeigen
 ROW_LIMIT = 100
 
 
@@ -28,6 +29,14 @@ def _is_local(host: str | None) -> bool:
     except ValueError:
         return host in ("localhost", "testclient")
     return ip.is_private or ip.is_loopback or ip.is_link_local
+
+
+def _cell(column: str, value: Any) -> Any:
+    if column in MASKED:
+        return "••••"
+    if column in PARTIAL and value is not None:
+        return str(value)[:8] + "…"
+    return _jsonable(value)
 
 
 def _jsonable(value: Any) -> Any:
@@ -57,7 +66,7 @@ def admin_db(request: Request, db: Session = Depends(get_db)) -> dict[str, Any]:
                 "name": name,
                 "count": count,
                 "columns": cols,
-                "rows": [[("••••" if c in MASKED else _jsonable(r[c])) for c in cols] for r in rows],
+                "rows": [[_cell(c, r[c]) for c in cols] for r in rows],
             }
         )
     version = db.scalar(text("SELECT version()"))

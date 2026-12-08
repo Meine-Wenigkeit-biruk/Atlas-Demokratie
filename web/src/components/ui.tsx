@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { isMuted, setMuted } from '../lib/sound'
 import { speak, stopSpeaking, ttsSupported } from '../lib/tts'
@@ -167,11 +167,13 @@ export function Modal({ open, children, onClose }: { open: boolean; children: Re
 }
 
 export function BadgeToast({ badges, onDone }: { badges: { title: string; icon: string | null; description: string }[]; onDone: () => void }) {
+  const doneRef = useRef(onDone)
+  doneRef.current = onDone
   useEffect(() => {
     if (!badges.length) return
-    const id = window.setTimeout(onDone, 4200)
+    const id = window.setTimeout(() => doneRef.current(), 4200)
     return () => window.clearTimeout(id)
-  }, [badges, onDone])
+  }, [badges])
   return (
     <div className="pointer-events-none fixed inset-x-0 top-20 z-[60] flex flex-col items-center gap-2 px-3">
       <AnimatePresence>

@@ -25,7 +25,9 @@ export default function Landing() {
         <div className="absolute right-3 top-3 z-10">
           <SoundToggle />
         </div>
-        <Scene kind="europa" height={420} className="absolute inset-0 opacity-30" />
+        <div className="absolute inset-0 opacity-30">
+          <Scene kind="europa" height="100%" />
+        </div>
         <div className="relative mx-auto grid max-w-5xl items-center gap-6 px-5 pb-16 pt-12 md:grid-cols-[1fr_auto]">
           <div>
             <motion.div initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="mb-4 flex items-center gap-3">

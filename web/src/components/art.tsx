@@ -279,7 +279,7 @@ export function Scene({
   children,
 }: {
   kind: SceneKind
-  height?: number
+  height?: number | string
   className?: string
   children?: ReactNode
 }) {

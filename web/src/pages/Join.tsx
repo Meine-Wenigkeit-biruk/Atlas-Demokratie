@@ -132,7 +132,7 @@ export default function Join() {
                 </motion.span>
                 <div>
                   <p className="text-sm font-bold text-navy/70">Euer Teamname</p>
-                  <p className="font-display text-3xl">{preview(animalObj?.name, colorObj?.name, catalog, animal, color)}</p>
+                  <p className="font-display text-3xl">{preview(animalObj?.name, colorObj?.name, animal, color)}</p>
                 </div>
               </div>
 
@@ -204,12 +204,12 @@ export default function Join() {
 }
 
 // Spiegelt die Namensbildung des Servers nur für die Vorschau (der Server vergibt den echten Namen).
-function preview(animalName?: string, colorName?: string, catalog?: AvatarCatalog, animal?: string, color?: string): string {
+function preview(animalName?: string, colorName?: string, animal?: string, color?: string): string {
   if (!animalName || !colorName) return ''
   const gender: Record<string, string> = { eule: 'f', katze: 'f', einhorn: 'n' }
   const g = gender[animal ?? ''] ?? 'm'
   const end = g === 'm' ? 'er' : g === 'f' ? 'e' : 'es'
-  const adj = color === 'lila' ? colorName : colorName + end
-  void catalog
+  const stem = colorName.endsWith('e') ? colorName.slice(0, -1) : colorName
+  const adj = color === 'lila' ? colorName : stem + end
   return `${adj} ${animalName}`
 }

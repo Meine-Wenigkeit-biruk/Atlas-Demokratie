@@ -42,7 +42,8 @@ def build_nickname(animal_key: str, color_key: str) -> tuple[str, str, str]:
     """Gibt (Spitzname, Emoji, Hex-Farbe) zurück oder wirft KeyError bei unbekannten Schlüsseln."""
     animal = next(a for a in ANIMALS if a[0] == animal_key)
     color = next(c for c in COLORS if c[0] == color_key)
-    adjective = color[1] if color[0] in _INVARIABLE else color[1] + _ENDINGS[animal[3]]
+    stem = color[1][:-1] if color[1].endswith("e") else color[1]  # Orange -> Orang-er
+    adjective = color[1] if color[0] in _INVARIABLE else stem + _ENDINGS[animal[3]]
     return f"{adjective} {animal[2]}", animal[1], color[2]
 
 

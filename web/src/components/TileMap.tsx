@@ -64,8 +64,8 @@ export function TileMap({
                 gridColumn: t.x + 1,
                 gridRow: t.y + 1,
                 background: `linear-gradient(160deg, ${light}, ${dark})`,
-                filter: lit || showAllNames ? 'none' : 'saturate(0.55) brightness(0.96)',
-                opacity: lit || showAllNames ? 1 : 0.72,
+                filter: lit || showAllNames ? 'none' : 'saturate(0.7) brightness(0.97)',
+                opacity: lit || showAllNames ? 1 : 0.8,
               }}
               className={`tile-3d relative flex aspect-square min-h-[56px] flex-col items-center justify-center overflow-hidden rounded-2xl p-1 text-navy ${
                 lit ? 'glow z-10' : ''
@@ -76,7 +76,7 @@ export function TileMap({
                   ? { x: [0, -7, 7, -5, 5, 0], scale: 1, opacity: 1 }
                   : isReveal
                     ? { scale: [1, 1.14, 1], opacity: 1 }
-                    : { scale: 1, opacity: lit || showAllNames ? 1 : 0.72 }
+                    : { scale: 1, opacity: lit || showAllNames ? 1 : 0.8 }
               }
               transition={isReveal || isWrong ? { duration: 0.7 } : { delay: i * 0.025, type: 'spring', stiffness: 260, damping: 20 }}
               whileHover={onPick && !disabled ? { scale: 1.06 } : undefined}
