@@ -82,7 +82,7 @@ def _call_ollama(messages: list[dict[str, str]]) -> str | None:
         "model": settings.ollama_model,
         "messages": messages,
         "stream": False,
-        "keep_alive": "30m",
+        "keep_alive": -1,
         "options": {"temperature": 0.4, "num_predict": 140},
     }
     global _down_until
@@ -99,6 +99,10 @@ def _call_ollama(messages: list[dict[str, str]]) -> str | None:
     except (httpx.ConnectError, httpx.ConnectTimeout) as exc:
         _down_until = time.monotonic() + DOWN_COOLDOWN_S
         log.info("Ollama nicht erreichbar (%s) - Fallback", type(exc).__name__)
+        return None
+    except httpx.TimeoutException as exc:  # Modell wird gerade geladen: im Hintergrund aufwärmen
+        log.info("Ollama zu langsam (%s) - Fallback, Modell wird aufgewärmt", type(exc).__name__)
+        warm_up()
         return None
     except (httpx.HTTPError, ValueError) as exc:
         log.info("Ollama nicht verfügbar (%s) - Fallback", type(exc).__name__)
@@ -118,28 +122,45 @@ def answer(context: str, history: list[dict[str, str]], level: str | None) -> tu
     return fallback_answer(level, turns), "fallback"
 
 
+_warm_lock = threading.Lock()
+_warming = False
+
+
 def warm_up() -> None:
-    """Lädt das Modell im Hintergrund in den Speicher, damit die erste Antwort schneller kommt."""
+    """Lädt das Modell im Hintergrund in den Speicher (läuft nur einmal gleichzeitig).
+
+    Versucht es weiter, bis das Modell da ist (der Download in ollama-pull kann dauern),
+    damit auch die erste Antwort nach einem Kaltstart schnell kommt.
+    """
+    global _warming
+    with _warm_lock:
+        if _warming:
+            return
+        _warming = True
 
     def run() -> None:
-        for _ in range(20):
-            try:
-                r = httpx.post(
-                    f"{settings.ollama_url}/api/chat",
-                    timeout=60,
-                    json={
-                        "model": settings.ollama_model,
-                        "stream": False,
-                        "keep_alive": "30m",
-                        "messages": [{"role": "user", "content": "Hallo"}],
-                        "options": {"num_predict": 1},
-                    },
-                )
-                if r.status_code == 200:
-                    log.info("Ollama aufgewärmt")
-                    return
-            except httpx.HTTPError:
-                pass
-            time.sleep(15)
+        global _warming
+        try:
+            for _ in range(480):  # bis zu ca. 2 Stunden
+                try:
+                    r = httpx.post(
+                        f"{settings.ollama_url}/api/chat",
+                        timeout=120,
+                        json={
+                            "model": settings.ollama_model,
+                            "stream": False,
+                            "keep_alive": -1,
+                            "messages": [{"role": "user", "content": "Hallo"}],
+                            "options": {"num_predict": 1},
+                        },
+                    )
+                    if r.status_code == 200:
+                        log.info("Ollama aufgewärmt")
+                        return
+                except httpx.HTTPError:
+                    pass
+                time.sleep(15)
+        finally:
+            _warming = False
 
     threading.Thread(target=run, daemon=True).start()

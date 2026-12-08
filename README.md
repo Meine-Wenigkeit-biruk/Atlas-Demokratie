@@ -31,7 +31,7 @@ Das startet vier Dienste und braucht keine manuellen Schritte (Migrationen und S
 
 Beim ersten Start lädt der Hilfsdienst `ollama-pull` einmalig das Sprachmodell (`OLLAMA_MODEL`, Standard `qwen2.5:3b`, ca. 2 GB) in das Volume `ollama`. Danach läuft alles offline. **Die App funktioniert auch ohne Modell:** Die Bürgermeister:in antwortet dann mit vorgefertigten Antworten (der Chat zeigt, ob „lokale KI“ oder „Vorlage“ geantwortet hat).
 
-Hinweis für die Vorführung: Die erste KI-Antwort nach einem Kaltstart braucht länger als das Timeout (20 s) und wird dann durch eine Vorlage ersetzt. Vorher einmal eine Frage an die Bürgermeister:in stellen („aufwärmen“); danach antwortet die KI in ca. 3–6 s (gemessen auf 8 CPU-Kernen, ohne GPU).
+Die API lädt das Modell beim Start im Hintergrund in den Speicher und hält es dauerhaft geladen (`keep_alive: -1`); bis das Modell geladen ist (oder falls es fehlt), antwortet die Bürgermeister:in mit Vorlagen. Bei einem Timeout (20 s) wird das Aufwärmen automatisch neu angestoßen. Danach antwortet die KI in ca. 3–7 s (gemessen auf 8 CPU-Kernen, ohne GPU).
 
 Tablets im selben WLAN öffnen `http://<IP-des-Rechners>:8080` (unter Windows ggf. Port 8080 in der Firewall freigeben).
 
