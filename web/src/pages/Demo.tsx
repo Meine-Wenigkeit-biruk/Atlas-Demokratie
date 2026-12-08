@@ -31,6 +31,7 @@ export default function Demo() {
   const [error, setError] = useState<string | null>(null)
   const [confirm, setConfirm] = useState(false)
   const [busy, setBusy] = useState(false)
+  const [express, setExpress] = useState(false)
 
   const load = useCallback(() => {
     api<DemoInfo>('/demo')
@@ -49,6 +50,20 @@ export default function Demo() {
       teacherStore.clear()
       logout()
       setConfirm(false)
+    } catch (e) {
+      setError((e as Error).message)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  /** Schnellstart für die Vorführung: alle Level und Level 5 sofort freischalten. */
+  async function unlockAll() {
+    if (!info) return
+    setBusy(true)
+    try {
+      await api(`/classrooms/${info.teacher.code}/settings`, { pin: info.teacher.pin, body: { unlock_all: true, level5_open: true } })
+      setExpress(true)
     } catch (e) {
       setError((e as Error).message)
     } finally {
@@ -103,6 +118,13 @@ export default function Demo() {
         <p className="mb-5 text-lg">
           Echte Konten gibt es bewusst nicht. Für die Vorführung sind eine Lehrkraft und zwei Schüler-Teams fest angelegt.
         </p>
+
+        <div className="mb-5 flex flex-wrap items-center gap-3">
+          <button className="btn btn-sun" disabled={busy || express} onClick={() => void unlockAll()}>
+            {express ? '✅ Alle Level und Level 5 sind frei' : '⚡ Schnellstart: alle Level und Level 5 freischalten'}
+          </button>
+          <span className="text-sm text-navy/70">Spart in der Vorführung den Weg über die Lehrkraft-Seite.</span>
+        </div>
 
         <div className="grid gap-4 md:grid-cols-3">
           <motion.div initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="card flex flex-col p-5">
