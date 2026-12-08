@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-cream font-body text-navy antialiased;
+    background-image: radial-gradient(#e8dcc3 1.3px, transparent 1.3px);
+    background-size: 24px 24px;
+    overscroll-behavior-y: none;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display font-semibold;
+  }
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    touch-action: manipulation;
+  }
+  :focus-visible {
+    @apply outline outline-4 outline-offset-2 outline-navy;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-[56px] select-none items-center justify-center gap-2 rounded-full px-7 font-display text-lg font-semibold shadow-pop transition active:translate-y-[3px] active:shadow-[0_3px_0_rgba(27,42,73,.22)] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-orange {
+    @apply bg-orange text-navy hover:brightness-105;
+  }
+  .btn-teal {
+    @apply bg-teal text-navy hover:brightness-105;
+  }
+  .btn-sun {
+    @apply bg-sun text-navy hover:brightness-105;
+  }
+  .btn-navy {
+    @apply bg-navy text-cream hover:bg-navy-700;
+  }
+  .btn-ghost {
+    @apply border-2 border-navy/20 bg-white text-navy hover:bg-cream-200;
+  }
+  .btn-sm {
+    @apply min-h-[56px] px-5 text-base;
+  }
+  .card {
+    @apply rounded-3xl border border-navy/5 bg-white shadow-card;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full bg-cream-200 px-3 py-1 text-sm font-bold text-navy;
+  }
+  .field {
+    @apply min-h-[56px] w-full rounded-2xl border-2 border-navy/20 bg-white px-4 py-3 text-lg text-navy placeholder:text-navy/50 focus:border-navy;
+  }
+  .label {
+    @apply mb-1 block font-display text-base font-medium text-navy;
+  }
+}
+
+/* Karte: weicher Meeres-Hintergrund */
+.sea {
+  background:
+    radial-gradient(circle at 20% 10%, rgba(255, 255, 255, 0.55) 0, transparent 40%),
+    linear-gradient(160deg, #d7f1ee 0%, #bfe6ef 100%);
+}
+
+.tile-3d {
+  box-shadow:
+    inset 0 -6px 0 rgba(27, 42, 73, 0.18),
+    0 6px 12px -6px rgba(27, 42, 73, 0.45);
+}
+
+.glow {
+  box-shadow:
+    inset 0 -6px 0 rgba(27, 42, 73, 0.18),
+    0 0 0 4px #ffc93c,
+    0 0 26px 6px rgba(255, 201, 60, 0.75);
+}
+
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+.floaty {
+  animation: floaty 3.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Demokratie-Pass und Urkunde: druckbar */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+  }
+  .print-page {
+    box-shadow: none !important;
+    border: 6px double #1b2a49 !important;
+  }
+}

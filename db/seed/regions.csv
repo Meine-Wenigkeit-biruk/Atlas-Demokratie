@@ -1,0 +1,46 @@
+code,kind,name,capital,parent,tile_x,tile_y,neighbors,emoji
+DE,land,Deutschland,Berlin,,3,2,DK;NL;BE;LU;FR;CH;AT;CZ;PL,🦅
+DK,land,Dänemark,Kopenhagen,,3,1,DE,🧜
+NL,land,Niederlande,Amsterdam,,2,2,DE,🌷
+BE,land,Belgien,Brüssel,,2,3,DE,🍫
+LU,land,Luxemburg,Luxemburg,,3,3,DE,🏰
+FR,land,Frankreich,Paris,,1,3,DE,🥐
+CH,land,Schweiz,Bern,,3,4,DE,🏔️
+AT,land,Österreich,Wien,,4,4,DE,🎻
+CZ,land,Tschechien,Prag,,4,3,DE,🎭
+PL,land,Polen,Warschau,,4,2,DE,🥟
+NO,land,Norwegen,Oslo,,2,0,,🐟
+SE,land,Schweden,Stockholm,,3,0,,🦌
+UK,land,Vereinigtes Königreich,London,,0,1,,🚌
+ES,land,Spanien,Madrid,,1,4,,💃
+IT,land,Italien,Rom,,3,5,,🍕
+HU,land,Ungarn,Budapest,,5,4,,🌶️
+DE-SH,bundesland,Schleswig-Holstein,Kiel,DE,2,0,DE-HH;DE-NI;DE-MV,🌊
+DE-MV,bundesland,Mecklenburg-Vorpommern,Schwerin,DE,4,0,DE-SH;DE-NI;DE-BB,🏖️
+DE-HH,bundesland,Hamburg,Hamburg,DE,2,1,DE-SH;DE-NI,⚓
+DE-BE,bundesland,Berlin,Berlin,DE,4,1,DE-BB,🐻
+DE-HB,bundesland,Bremen,Bremen,DE,1,2,DE-NI,🐓
+DE-NI,bundesland,Niedersachsen,Hannover,DE,2,2,DE-SH;DE-HH;DE-HB;DE-MV;DE-ST;DE-TH;DE-HE;DE-NW,🐑
+DE-ST,bundesland,Sachsen-Anhalt,Magdeburg,DE,3,2,DE-NI;DE-BB;DE-SN;DE-TH,⛪
+DE-BB,bundesland,Brandenburg,Potsdam,DE,4,2,DE-MV;DE-NI;DE-ST;DE-SN;DE-BE,🌾
+DE-NW,bundesland,Nordrhein-Westfalen,Düsseldorf,DE,1,3,DE-NI;DE-HE;DE-RP,⚙️
+DE-HE,bundesland,Hessen,Wiesbaden,DE,2,3,DE-NI;DE-NW;DE-RP;DE-BW;DE-BY;DE-TH,🏦
+DE-TH,bundesland,Thüringen,Erfurt,DE,3,3,DE-NI;DE-ST;DE-SN;DE-BY;DE-HE,🌭
+DE-SN,bundesland,Sachsen,Dresden,DE,4,3,DE-BB;DE-ST;DE-TH;DE-BY,🎭
+DE-SL,bundesland,Saarland,Saarbrücken,DE,0,4,DE-RP,⛏️
+DE-RP,bundesland,Rheinland-Pfalz,Mainz,DE,1,4,DE-NW;DE-HE;DE-BW;DE-SL,🍇
+DE-BW,bundesland,Baden-Württemberg,Stuttgart,DE,2,4,DE-RP;DE-HE;DE-BY,🌲
+DE-BY,bundesland,Bayern,München,DE,3,4,DE-HE;DE-TH;DE-SN;DE-BW,🥨
+HE-WF,kreis,Waldeck-Frankenberg,Korbach,DE-HE,0,0,,🌲
+HE-KS,stadt,Kassel,,DE-HE,1,0,,🎨
+HE-WM,kreis,Werra-Meißner-Kreis,Eschwege,DE-HE,2,0,,🍒
+HE-MR,kreis,Marburg-Biedenkopf,Marburg,DE-HE,0,1,,🎓
+HE-GI,kreis,Gießen,Gießen,DE-HE,1,1,,🔬
+HE-FD,kreis,Fulda,Fulda,DE-HE,2,1,,⛪
+HE-LD,kreis,Lahn-Dill-Kreis,Wetzlar,DE-HE,0,2,,⚙️
+HE-WE,kreis,Wetterau,Friedberg,DE-HE,1,2,,🌾
+HE-MK,kreis,Main-Kinzig-Kreis,Gelnhausen,DE-HE,2,2,,🏰
+HE-WI,stadt,Wiesbaden,,DE-HE,0,3,,♨️
+HE-F,stadt,Frankfurt am Main,,DE-HE,1,3,,🏦
+HE-OF,stadt,Offenbach am Main,,DE-HE,2,3,,👞
+HE-DA,stadt,Darmstadt,,DE-HE,1,4,,🔭
