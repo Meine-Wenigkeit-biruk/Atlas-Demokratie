@@ -57,6 +57,29 @@ Unter **`http://localhost:8080/demo`** (Knopf „🎬 Demo & Einführung“ auf 
 
 Echte Konten gibt es bewusst nicht (Datenschutz). Der Knopf **„Demo zurücksetzen“** stellt den Anfangsstand wieder her (Klassen, Teams, Anträge, Punkte). Die Demo-API (`/api/demo`) ist nur mit `SEED_DEMO=1` aktiv und nur aus dem lokalen Netz erreichbar. **Für den echten Einsatz `SEED_DEMO=0` setzen**, dann gibt es weder Demo-Daten noch feste Token.
 
+### Datenbank mit DBeaver (oder psql) ansehen
+
+Postgres ist nur auf dem eigenen Rechner erreichbar (`127.0.0.1:5432`). In DBeaver: *Neue Verbindung → PostgreSQL*:
+
+| Feld | Wert |
+|---|---|
+| Host | `localhost` |
+| Port | `5432` |
+| Datenbank | `atlas` |
+| Benutzer | `atlas` |
+| Passwort | `atlas` (aus `.env`, Standard) |
+
+Die Tabellen liegen unter *atlas → Schemas → public → Tabellen*. Nützliche Abfragen für die Vorführung:
+
+```sql
+SELECT nickname, avatar, xp FROM team ORDER BY xp DESC;          -- Teams (nur Tiernamen)
+SELECT * FROM ballot;                                           -- geheime Stimmen: keine team_id
+SELECT title, status FROM proposal;                             -- Anträge und Status
+SELECT kind, note FROM proposal_event ORDER BY id DESC LIMIT 20; -- Zeitleiste, KI nur als Länge
+```
+
+Alternativ ohne Zusatzprogramm: `docker compose exec db psql -U atlas -d atlas` oder die Seite `/admin/db`. Port 5432 belegt schon ein anderes Postgres? Dann in `docker-compose.yml` `127.0.0.1:5433:5432` eintragen und in DBeaver Port 5433 nehmen. **Im echten Einsatz** `POSTGRES_PASSWORD` in `.env` ändern.
+
 ## Demo in 5 Minuten
 
 Demo-Daten (nur mit `SEED_DEMO=1`, Standard): Schule „Beispielschule (Demo)“ mit den Klassen **4b** (`DEMO4B`, PIN `1234`), **5a** (`DEMO5A`, PIN `1234`) und Nachbarklassen 3c/6a/7b/8d mit drei Anträgen in verschiedenen Zuständen (Antragswand 2/3, angenommen, abgelehnt mit Begründung).
