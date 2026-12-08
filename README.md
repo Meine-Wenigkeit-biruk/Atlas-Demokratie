@@ -44,6 +44,19 @@ docker compose up --build
 
 Anderes Modell: `OLLAMA_MODEL=llama3.2:3b docker compose up` (siehe `.env.example`).
 
+## Live-Vorführung: Einführung und feste Demo-Zugänge
+
+Unter **`http://localhost:8080/demo`** (Knopf „🎬 Demo & Einführung“ auf der Startseite) gibt es eine Einführung, den Ablauf in 7 Schritten und Ein-Klick-Zugänge:
+
+| Zugang | Daten |
+|---|---|
+| Lehrkraft („Admin“) | Klassencode `DEMO4B`, PIN `1234` |
+| Schüler-Team 1 | „Roter Fuchs“ (fester Geräte-Token) |
+| Schüler-Team 2 | „Blaue Eule“ (fester Geräte-Token), zum Abstimmen in einem zweiten Fenster/Tablet |
+| Datenbank-Ansicht | `/admin/db` |
+
+Echte Konten gibt es bewusst nicht (Datenschutz). Der Knopf **„Demo zurücksetzen“** stellt den Anfangsstand wieder her (Klassen, Teams, Anträge, Punkte). Die Demo-API (`/api/demo`) ist nur mit `SEED_DEMO=1` aktiv und nur aus dem lokalen Netz erreichbar. **Für den echten Einsatz `SEED_DEMO=0` setzen**, dann gibt es weder Demo-Daten noch feste Token.
+
 ## Demo in 5 Minuten
 
 Demo-Daten (nur mit `SEED_DEMO=1`, Standard): Schule „Beispielschule (Demo)“ mit den Klassen **4b** (`DEMO4B`, PIN `1234`), **5a** (`DEMO5A`, PIN `1234`) und Nachbarklassen 3c/6a/7b/8d mit drei Anträgen in verschiedenen Zuständen (Antragswand 2/3, angenommen, abgelehnt mit Begründung).

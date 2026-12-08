@@ -12,6 +12,7 @@ import Screen from './pages/Screen'
 import Wall from './pages/Wall'
 import Admin from './pages/Admin'
 import Pass from './pages/Pass'
+import Demo from './pages/Demo'
 
 function RequireTeam({ children }: { children: ReactNode }) {
   const { session, loading } = useSession()
@@ -33,6 +34,7 @@ export default function App() {
       <Route path="/teacher" element={<Teacher />} />
       <Route path="/screen/:code" element={<Screen />} />
       <Route path="/admin/db" element={<Admin />} />
+      <Route path="/demo" element={<Demo />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   )

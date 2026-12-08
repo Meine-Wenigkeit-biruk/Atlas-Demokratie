@@ -10,7 +10,7 @@ from sqlalchemy import text
 
 from app.config import settings
 from app.db import engine
-from app.routes import admin, classrooms, game, proposals
+from app.routes import admin, classrooms, demo, game, proposals
 from app.services import mayor
 
 
@@ -26,6 +26,7 @@ app.include_router(classrooms.router)
 app.include_router(game.router)
 app.include_router(proposals.router)
 app.include_router(admin.router)
+app.include_router(demo.router)
 
 
 @app.get("/api/health", tags=["system"])

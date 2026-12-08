@@ -6,6 +6,7 @@ import csv
 import json
 import random
 import secrets
+import uuid
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
@@ -19,6 +20,7 @@ from app.models import (
     Ballot,
     Classroom,
     Competence,
+    DeviceSession,
     Poll,
     Proposal,
     ProposalEvent,
@@ -30,6 +32,7 @@ from app.models import (
     Team,
 )
 from app.security import hash_pin
+from app.services.avatars import build_nickname
 
 LEVELS = ["eu", "bund", "land", "kommune", "schule"]
 
@@ -299,7 +302,17 @@ def seed_content(db: Session) -> bool:
 # --- Demo-Daten ---------------------------------------------------------------------------
 
 
-def _class(db: Session, school: School, name: str, code: str, pin: str = "1234") -> Classroom:
+# Feste Demo-Zugänge (nur mit SEED_DEMO=1): Lehrkraft DEMO4B/1234 und zwei Schüler-Teams.
+DEMO_CODE = "DEMO4B"
+DEMO_PIN = "1234"
+DEMO_TEAMS: list[tuple[str, str, str]] = [
+    # (Tier, Farbe, fester Geräte-Token)
+    ("fuchs", "rot", "d3a10000-0000-4000-8000-000000000001"),
+    ("eule", "blau", "d3a10000-0000-4000-8000-000000000002"),
+]
+
+
+def _class(db: Session, school: School, name: str, code: str, pin: str = DEMO_PIN) -> Classroom:
     c = Classroom(school_id=school.id, name=name, join_code=code, teacher_pin_hash=hash_pin(pin))
     db.add(c)
     db.flush()
@@ -320,13 +333,19 @@ def seed_demo(db: Session) -> bool:
     school = School(name="Beispielschule (Demo)")
     db.add(school)
     db.flush()
-    demo_b = _class(db, school, "4b", "DEMO4B")
+    demo_b = _class(db, school, "4b", DEMO_CODE)
     _class(db, school, "5a", "DEMO5A")
     c3c = _class(db, school, "3c", "KLA3CX")
     c6a = _class(db, school, "6a", "KLA6AX")
     c7b = _class(db, school, "7b", "KLA7BX")
     c8d = _class(db, school, "8d", "KLA8DX")
     demo_b.level5_open = False
+    for animal, color, token in DEMO_TEAMS:
+        nickname, avatar, hexcol = build_nickname(animal, color)
+        t = Team(classroom_id=demo_b.id, nickname=nickname, avatar=avatar, color=hexcol)
+        db.add(t)
+        db.flush()
+        db.add(DeviceSession(token=uuid.UUID(token), team_id=t.id))
     for cls, nick, av, col, xp in [
         (c3c, "Blauer Igel", "🦔", "#3B82F6", 140),
         (c6a, "Gelber Löwe", "🦁", "#FFC93C", 95),
