@@ -1,15 +1,12 @@
-1.
-   Wer entscheidet eigentlich, ob vor einer Schule ein Zebrastreifen gebaut wird? Die Stadt, das Land, der Bund? Genau das üben Kinder von 7 bis 14 Jahren bei uns im Demokratie-Atlas, einem Browser-Lernspiel für den Unterricht.
+1. Wer entscheidet eigentlich, ob vor einer Schule ein Zebrastreifen gebaut wird? Die Stadt, das Land, der Bund? Genau das üben Kinder von 7 bis 14 Jahren bei uns im Demokratie-Atlas, einem Browser-Lernspiel für den Unterricht.
 
-2.
-  Das Spiel ist in fünf Ebenen aufgebaut. Es beginnt in Europa, geht weiter nach Deutschland mit den 16 Bundesländern, dann nach Hessen und in die eigene Stadt. Insgesamt gibt es 135 Fragen, für richtige Antworten gibt es Punkte. Die fünfte Ebene ist das Besondere: Dort stellt die Klasse einen echten Antrag.
+2. Das Spiel ist in fünf Ebenen aufgebaut. Es beginnt in Europa, geht weiter nach Deutschland mit den 16 Bundesländern, dann nach Hessen und in die eigene Stadt. Insgesamt gibt es 135 Fragen, für richtige Antworten gibt es Punkte. Die fünfte Ebene ist das Besondere: Dort stellt die Klasse einen echten Antrag.
 
-3. 
-  Auf der Karte tippen die Kinder ein Bundesland an und erfahren etwas darüber. Danach kommt „Wer entscheidet?“. Ein Beispiel: Wer legt die Ferien fest? Tippt ein Kind auf „die Stadt“, ist das falsch. Es bekommt aber sofort eine Erklärung, dass die Ferien Ländersache sind. Dann antwortet es neu und verdient die Punkte. So lernt man aus Fehlern, ohne Bloßstellung.
+3. Auf der Karte tippen die Kinder ein Bundesland an und erfahren etwas darüber. Danach kommt „Wer entscheidet?“. Ein Beispiel: Wer legt die Ferien fest? Tippt ein Kind auf „die Stadt“, ist das falsch. Es bekommt aber sofort eine Erklärung, dass die Ferien Ländersache sind. Dann antwortet es neu und verdient die Punkte. So lernt man aus Fehlern, ohne Bloßstellung.
 
 4. Level 5, der Antrag 
   (Antrag, dann Bürgermeisterin)
-  Jetzt formuliert die Klasse einen Antrag. Sie wählt eine Idee und muss die zuständige Ebene finden. Hier im Video wählt sie zuerst die falsche und bekommt einen Hinweis. Dann geht es zur Bürgermeisterin. Sie wird von einer KI gespielt, die lokal auf diesem Rechner läuft. Sie antwortet in höchstens vier einfachen Sätzen, prüft die Zuständigkeit, nennt ein Hindernis wie Geld oder Sicherheit und fragt zurück: „Wie würdet ihr das lösen?“ Sie   entscheidet nichts und erfindet keine Zahlen. Fällt die KI aus, springt eine vorbereitete Antwort ein.
+  Jetzt formuliert die Klasse einen Antrag. Sie wählt eine Idee und muss die zuständige Ebene finden. Hier im Video wählt sie zuerst die falsche und bekommt einen Hinweis. Dann geht es zur Bürgermeisterin. Sie wird von einer KI gespielt, die lokal auf diesem Rechner läuft. Sie antwortet in höchstens vier einfachen Sätzen, prüft die Zuständigkeit, nennt ein Hindernis wie Geld oder Sicherheit und fragt zurück: „Wie würdet ihr das lösen?“ Sie entscheidet nichts und erfindet keine Zahlen. Fällt die KI aus, springt eine vorbereitete Antwort ein.
 
 5. (Abstimmung)
    Dann stimmt die Klasse ab. Die Lehrkraft öffnet die Abstimmung, jedes Team gibt genau eine Stimme ab, geheim. Technisch ist die Stimme von der Person getrennt: Gespeichert wird nur ein verschlüsselter Stimm-Code, keine Zuordnung zum Team. Am Ende erscheint das Ergebnis. So erleben die Kinder, was ein Wahlgeheimnis bedeutet.
