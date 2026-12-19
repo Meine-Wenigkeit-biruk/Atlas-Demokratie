@@ -186,3 +186,7 @@ Lokale Entwicklung der Oberfläche: `docker compose up -d db api`, dann `cd web;
 - Mehrheit bei der Klassenabstimmung: Ja > Nein (Enthaltungen zählen nicht; Gleichstand = keine Mehrheit, die Lehrkraft kann neu abstimmen lassen).
 - Die „Beispielstadt“ der Bürgermeister:in und die Demo-Antworten der Stelle sind fiktiv.
 - Offen für HJ: Dürfen Vorlagen/Boilerplate genutzt werden (bei den Organisatoren fragen)? Name „Demokratie-Atlas“ oder kürzerer Spielname? Pilotschule und Teamname für die Folien.
+
+## Team 
+
+Dieses Projekt wurde im Rahmen eines Hackathons gemeinsam im Pair Programming entwickelt von **Biruk Tasew** (`@Meine-Wenigkeit-biruk`) und **Haitham Jwaid** (`@HaithamJwaid`). Wir haben das Konzept, die Spiellogik und die Umsetzung von Anfang bis Ende zusammen erarbeitet – unterstützt durch KI-Werkzeuge beim Programmieren und Testen.
