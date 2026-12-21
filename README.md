@@ -189,4 +189,7 @@ Lokale Entwicklung der Oberfläche: `docker compose up -d db api`, dann `cd web;
 
 ## Team 
 
-Dieses Projekt wurde im Rahmen eines Hackathons gemeinsam im Pair Programming entwickelt von **Biruk Tasew** (`@Meine-Wenigkeit-biruk`) und **Haitham Jwaid** (`@HaithamJwaid`). Wir haben das Konzept, die Spiellogik und die Umsetzung von Anfang bis Ende zusammen erarbeitet – unterstützt durch KI-Werkzeuge beim Programmieren und Testen.
+Dieses Projekt ist im Rahmen eines Hackathons des Zentrums für Angewandte Künstliche Intelligenz (ZAKI) an der Frankfurt University of Applied Sciences in Kooperation mit AI Frankfurt Rhein-Main e. V. gemeinsam von **Biruk Tasew** (`@Meine-Wenigkeit-biruk`) und **Haitham Jwaid** (`@HaithamJwaid`) entstanden - und wurde von der Jury mit dem 1. Platz ausgezeichnet.
+Wir haben das Konzept, die Spiellogik und die Umsetzung von Anfang bis Ende zusammen erarbeitet, unterstützt durch KI-Werkzeuge beim Programmieren und Testen.
+
+
